@@ -8,18 +8,11 @@ build_generator() {
 }
 
 run_generator() {
-    docker run --rm -v "$(pwd)/data:/data" gen_img
+    docker run --rm -v "$(pwd)/data:/data" gen_img python generate.py /data
 }
 
 create_local_data() {
-    cd local_data
-    mkdir -p data
-    cp ../generate.py .
-    python generate.py
-    mv data/data.csv .
-    rm -rf data
-    rm generate.py
-    cd ..
+    python3 generate.py local_data
 }
 
 build_reporter() {
@@ -62,9 +55,9 @@ case "$1" in
     inside_generator) inside_generator ;;
     inside_reporter) inside_reporter ;;
     *)
-        echo "Использование:
-        $0 {build_generator|run_generator|create_local_data|build_reporter|
-        run_reporter|structure|clear_data|inside_generator|inside_reporter}"
+        echo "Использование: $0
+         {build_generator|run_generator|create_local_data|build_reporter|
+         run_reporter|structure|clear_data|inside_generator|inside_reporter}"
         exit 1
         ;;
 esac
